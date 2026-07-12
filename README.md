@@ -79,6 +79,31 @@ Edit the config files in place, then apply:
 That's it.
 No separate build-and-copy step.
 
+## Uninstall
+
+This repo includes `uninstall.sh` to remove the config that `bootstrap.sh` applies.
+It will:
+
+- attempt a `darwin-rebuild switch --rollback` to restore the previous nix-darwin generation if one exists
+- remove `~/.dotfiles` and the repo-managed symlinked config files
+- uninstall the Homebrew packages and casks declared in `configuration.nix`
+- optionally remove `/nix` and Nix profile files with `--remove-nix`
+
+Run:
+
+```sh
+chmod +x ./uninstall.sh
+./uninstall.sh
+```
+
+If you want to remove Nix completely as well, run:
+
+```sh
+./uninstall.sh --remove-nix
+```
+
+If there was no previous `darwin-rebuild` generation before this repo was applied, rollback cannot restore earlier system settings, so the script removes the repo-managed config and Nix artifacts instead.
+
 ## Make it yours
 
 This repo is mine.
